@@ -1,0 +1,24 @@
+services:
+
+  database:
+    image: postgres:17
+    restart: always
+    volumes:
+      - ./data:/var/lib/postgresql/data/pgdata
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=app
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./back
+    restart: always
+    depends_on:
+      - database
+    environment:
+      - POSTGRES_SERVER=database # updated to match the service name
+    ports:
+      - "8000:8000"
