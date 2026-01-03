@@ -3,5 +3,3 @@ venv/
 .vscode/
 __pycache__/
 things.py
-database.db
-.env
